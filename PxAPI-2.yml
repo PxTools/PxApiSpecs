@@ -1120,7 +1120,7 @@ components:
         valueMap:
           type: array
           description: An array of codes from the origial codelist for the variable that cand be mapped to this value
-          example: '["10", "12"]'
+          example: ["10", "12"]
           items:
             type: string
         notes:
@@ -1400,7 +1400,7 @@ components:
           items:
             type: object
             title: RelatedLink
-            example: 
+            example:
               extension:
                 relation: statistics-homepage
                 metaid: "KORTNAVN:sykefratot"

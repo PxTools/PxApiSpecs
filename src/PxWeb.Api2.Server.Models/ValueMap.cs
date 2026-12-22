@@ -48,7 +48,7 @@ namespace PxWeb.Api2.Server.Models
         /// An array of codes from the origial codelist for the variable that cand be mapped to this value
         /// </summary>
         /// <value>An array of codes from the origial codelist for the variable that cand be mapped to this value</value>
-        /* <example>[&quot;10&quot;, &quot;12&quot;]</example> */
+        /* <example>[&quot;10&quot;,&quot;12&quot;]</example> */
         [Required]
         [DataMember(Name="valueMap", EmitDefaultValue=false)]
         public List<string> VarValueMap { get; set; }

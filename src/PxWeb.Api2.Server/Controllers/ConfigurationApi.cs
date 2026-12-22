@@ -16,6 +16,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using Swashbuckle.AspNetCore.Annotations;
 using Swashbuckle.AspNetCore.SwaggerGen;
+using Newtonsoft.Json;
 using PxWeb.Api2.Server.Attributes;
 using PxWeb.Api2.Server.Models;
 
@@ -42,6 +43,28 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 400, type: typeof(Problem), description: "Error response for 400")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetApiConfiguration();
+        public virtual IActionResult GetApiConfiguration()
+        {
+
+            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(200, default);
+            //TODO: Uncomment the next line to return response 400 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(400, default);
+            //TODO: Uncomment the next line to return response 404 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(404, default);
+            //TODO: Uncomment the next line to return response 429 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(429, default);
+            string exampleJson = null;
+            exampleJson = "{\n  \"apiVersion\" : \"apiVersion\",\n  \"appVersion\" : \"appVersion\",\n  \"languages\" : [ {\n    \"id\" : \"id\",\n    \"label\" : \"label\"\n  }, {\n    \"id\" : \"id\",\n    \"label\" : \"label\"\n  } ],\n  \"defaultLanguage\" : \"defaultLanguage\",\n  \"maxDataCells\" : 0,\n  \"maxCallsPerTimeWindow\" : 1,\n  \"timeWindow\" : 1,\n  \"license\" : \"license\",\n  \"sourceReferences\" : [ {\n    \"language\" : \"language\",\n    \"text\" : \"text\"\n  }, {\n    \"language\" : \"language\",\n    \"text\" : \"text\"\n  } ],\n  \"defaultDataFormat\" : \"defaultDataFormat\",\n  \"dataFormats\" : [ \"dataFormats\", \"dataFormats\" ],\n  \"features\" : [ {\n    \"id\" : \"id\",\n    \"params\" : [ {\n      \"key\" : \"key\",\n      \"value\" : \"value\"\n    }, {\n      \"key\" : \"key\",\n      \"value\" : \"value\"\n    } ]\n  }, {\n    \"id\" : \"id\",\n    \"params\" : [ {\n      \"key\" : \"key\",\n      \"value\" : \"value\"\n    }, {\n      \"key\" : \"key\",\n      \"value\" : \"value\"\n    } ]\n  } ]\n}";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            
+            var example = exampleJson != null
+            ? JsonConvert.DeserializeObject<ConfigResponse>(exampleJson)
+            : default;
+            //TODO: Change the data returned
+            return new ObjectResult(example);
+        }
     }
 }
