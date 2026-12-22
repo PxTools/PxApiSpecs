@@ -16,6 +16,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using Swashbuckle.AspNetCore.Annotations;
 using Swashbuckle.AspNetCore.SwaggerGen;
+using Newtonsoft.Json;
 using PxWeb.Api2.Server.Attributes;
 using PxWeb.Api2.Server.Models;
 
@@ -44,6 +45,28 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 400, type: typeof(Problem), description: "Error response for 400")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetCodelistById([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang);
+        public virtual IActionResult GetCodelistById([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang)
+        {
+
+            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(200, default);
+            //TODO: Uncomment the next line to return response 400 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(400, default);
+            //TODO: Uncomment the next line to return response 404 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(404, default);
+            //TODO: Uncomment the next line to return response 429 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(429, default);
+            string exampleJson = null;
+            exampleJson = "{\n  \"id\" : \"agg_RegionNUTS2_2008\",\n  \"label\" : \"NUTS2 fr.o.m 2008\",\n  \"language\" : \"sv\",\n  \"languages\" : [ \"languages\", \"languages\" ],\n  \"elimination\" : false,\n  \"eliminationValueCode\" : \"eliminationValueCode\",\n  \"type\" : \"Aggregation\",\n  \"values\" : [ {\n    \"code\" : \"SE22\",\n    \"label\" : \"Sydsverige\",\n    \"valueMap\" : [ \"10\", \"12\" ],\n    \"notes\" : [ {\n      \"mandatory\" : false,\n      \"text\" : \"text\"\n    }, {\n      \"mandatory\" : false,\n      \"text\" : \"text\"\n    } ]\n  }, {\n    \"code\" : \"SE22\",\n    \"label\" : \"Sydsverige\",\n    \"valueMap\" : [ \"10\", \"12\" ],\n    \"notes\" : [ {\n      \"mandatory\" : false,\n      \"text\" : \"text\"\n    }, {\n      \"mandatory\" : false,\n      \"text\" : \"text\"\n    } ]\n  } ],\n  \"links\" : [ {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  }, {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  } ]\n}";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            
+            var example = exampleJson != null
+            ? JsonConvert.DeserializeObject<CodelistResponse>(exampleJson)
+            : default;
+            //TODO: Change the data returned
+            return new ObjectResult(example);
+        }
     }
 }

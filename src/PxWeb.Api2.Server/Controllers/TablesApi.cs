@@ -16,6 +16,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using Swashbuckle.AspNetCore.Annotations;
 using Swashbuckle.AspNetCore.SwaggerGen;
+using Newtonsoft.Json;
 using PxWeb.Api2.Server.Attributes;
 using PxWeb.Api2.Server.Models;
 
@@ -45,7 +46,29 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 400, type: typeof(Problem), description: "Error response for 400")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetDefaultSelection([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang);
+        public virtual IActionResult GetDefaultSelection([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang)
+        {
+
+            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(200, default);
+            //TODO: Uncomment the next line to return response 400 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(400, default);
+            //TODO: Uncomment the next line to return response 404 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(404, default);
+            //TODO: Uncomment the next line to return response 429 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(429, default);
+            string exampleJson = null;
+            exampleJson = "{\n  \"selection\" : [ {\n    \"variableCode\" : \"variableCode\",\n    \"codelist\" : \"codelist\",\n    \"valueCodes\" : [ \"valueCodes\", \"valueCodes\" ]\n  }, {\n    \"variableCode\" : \"variableCode\",\n    \"codelist\" : \"codelist\",\n    \"valueCodes\" : [ \"valueCodes\", \"valueCodes\" ]\n  } ],\n  \"placement\" : {\n    \"heading\" : [ \"heading\", \"heading\" ],\n    \"stub\" : [ \"stub\", \"stub\" ]\n  },\n  \"language\" : \"sv\",\n  \"links\" : [ {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  }, {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  } ]\n}";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            
+            var example = exampleJson != null
+            ? JsonConvert.DeserializeObject<SelectionResponse>(exampleJson)
+            : default;
+            //TODO: Change the data returned
+            return new ObjectResult(example);
+        }
 
         /// <summary>
         /// Get metadata about table by {id}.
@@ -68,7 +91,29 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 400, type: typeof(Problem), description: "Error response for 400")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetMetadataById([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "defaultSelection")]bool? defaultSelection, [FromQuery (Name = "savedQuery")]string? savedQuery, [FromQuery (Name = "codelist")]Dictionary<string, string>? codelist);
+        public virtual IActionResult GetMetadataById([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "defaultSelection")]bool? defaultSelection, [FromQuery (Name = "savedQuery")]string? savedQuery, [FromQuery (Name = "codelist")]Dictionary<string, string>? codelist)
+        {
+
+            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(200, default);
+            //TODO: Uncomment the next line to return response 400 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(400, default);
+            //TODO: Uncomment the next line to return response 404 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(404, default);
+            //TODO: Uncomment the next line to return response 429 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(429, default);
+            string exampleJson = null;
+            exampleJson = "{\n  \"version\" : \"2.0\",\n  \"class\" : \"dataset\",\n  \"href\" : \"https://openapi-generator.tech\",\n  \"label\" : \"label\",\n  \"source\" : \"source\",\n  \"updated\" : \"updated\",\n  \"link\" : {\n    \"describedby\" : [ {\n      \"extension\" : {\n        \"key\" : \"extension\"\n      }\n    }, {\n      \"extension\" : {\n        \"key\" : \"extension\"\n      }\n    } ],\n    \"related\" : [ {\n      \"extension\" : {\n        \"relation\" : \"statistics-homepage\",\n        \"metaid\" : \"KORTNAVN:sykefratot\"\n      },\n      \"href\" : \"https://www.ssb.no/sykefratot\",\n      \"label\" : \"Homepage of the statistics\",\n      \"type\" : \"text/html\"\n    }, {\n      \"extension\" : {\n        \"relation\" : \"statistics-homepage\",\n        \"metaid\" : \"KORTNAVN:sykefratot\"\n      },\n      \"href\" : \"https://www.ssb.no/sykefratot\",\n      \"label\" : \"Homepage of the statistics\",\n      \"type\" : \"text/html\"\n    } ]\n  },\n  \"note\" : [ \"note\", \"note\" ],\n  \"role\" : {\n    \"time\" : [ \"time\", \"time\" ],\n    \"geo\" : [ \"geo\", \"geo\" ],\n    \"metric\" : [ \"metric\", \"metric\" ]\n  },\n  \"id\" : [ \"id\", \"id\" ],\n  \"size\" : [ 0, 0 ],\n  \"dimension\" : {\n    \"key\" : {\n      \"label\" : \"label\",\n      \"note\" : [ \"note\", \"note\" ],\n      \"category\" : {\n        \"index\" : {\n          \"key\" : 6\n        },\n        \"label\" : {\n          \"key\" : \"label\"\n        },\n        \"note\" : {\n          \"key\" : [ null, null ]\n        },\n        \"child\" : {\n          \"key\" : [ \"child\", \"child\" ]\n        },\n        \"unit\" : {\n          \"key\" : {\n            \"base\" : \"base\",\n            \"decimals\" : 1\n          }\n        }\n      },\n      \"extension\" : {\n        \"elimination\" : true,\n        \"eliminationValueCode\" : \"eliminationValueCode\",\n        \"noteMandatory\" : {\n          \"key\" : true\n        },\n        \"categoryNoteMandatory\" : {\n          \"key\" : {\n            \"key\" : true\n          }\n        },\n        \"refperiod\" : {\n          \"key\" : \"refperiod\"\n        },\n        \"show\" : \"show\",\n        \"codelists\" : [ {\n          \"id\" : \"id\",\n          \"label\" : \"label\",\n          \"type\" : \"Aggregation\",\n          \"links\" : [ {\n            \"rel\" : \"rel\",\n            \"hreflang\" : \"hreflang\",\n            \"href\" : \"href\"\n          }, {\n            \"rel\" : \"rel\",\n            \"hreflang\" : \"hreflang\",\n            \"href\" : \"href\"\n          } ]\n        }, {\n          \"id\" : \"id\",\n          \"label\" : \"label\",\n          \"type\" : \"Aggregation\",\n          \"links\" : [ {\n            \"rel\" : \"rel\",\n            \"hreflang\" : \"hreflang\",\n            \"href\" : \"href\"\n          }, {\n            \"rel\" : \"rel\",\n            \"hreflang\" : \"hreflang\",\n            \"href\" : \"href\"\n          } ]\n        } ],\n        \"measuringType\" : {\n          \"key\" : \"Other\"\n        },\n        \"priceType\" : {\n          \"key\" : \"NotApplicable\"\n        },\n        \"adjustment\" : {\n          \"key\" : \"None\"\n        },\n        \"basePeriod\" : { },\n        \"alternativeText\" : {\n          \"key\" : \"alternativeText\"\n        }\n      },\n      \"link\" : {\n        \"describedby\" : [ {\n          \"extension\" : {\n            \"key\" : \"extension\"\n          }\n        }, {\n          \"extension\" : {\n            \"key\" : \"extension\"\n          }\n        } ],\n        \"related\" : [ {\n          \"extension\" : {\n            \"relation\" : \"statistics-homepage\",\n            \"metaid\" : \"KORTNAVN:sykefratot\"\n          },\n          \"href\" : \"https://www.ssb.no/sykefratot\",\n          \"label\" : \"Homepage of the statistics\",\n          \"type\" : \"text/html\"\n        }, {\n          \"extension\" : {\n            \"relation\" : \"statistics-homepage\",\n            \"metaid\" : \"KORTNAVN:sykefratot\"\n          },\n          \"href\" : \"https://www.ssb.no/sykefratot\",\n          \"label\" : \"Homepage of the statistics\",\n          \"type\" : \"text/html\"\n        } ]\n      }\n    }\n  },\n  \"extension\" : {\n    \"noteMandatory\" : {\n      \"key\" : true\n    },\n    \"px\" : {\n      \"infofile\" : \"infofile\",\n      \"tableid\" : \"tableid\",\n      \"decimals\" : 5,\n      \"official-statistics\" : true,\n      \"aggregallowed\" : true,\n      \"copyright\" : true,\n      \"language\" : \"language\",\n      \"contents\" : \"contents\",\n      \"description\" : \"description\",\n      \"descriptiondefault\" : true,\n      \"heading\" : [ \"heading\", \"heading\" ],\n      \"stub\" : [ \"stub\", \"stub\" ],\n      \"matrix\" : \"matrix\",\n      \"subject-code\" : \"subject-code\",\n      \"subject-area\" : \"subject-area\",\n      \"nextUpdate\" : \"nextUpdate\",\n      \"survey\" : \"survey\",\n      \"link\" : \"link\",\n      \"updateFrequency\" : \"updateFrequency\"\n    },\n    \"firstPeriod\" : \"firstPeriod\",\n    \"lastPeriod\" : \"lastPeriod\",\n    \"tags\" : [ \"tags\", \"tags\" ],\n    \"discontinued\" : true,\n    \"contact\" : [ {\n      \"name\" : \"Inga Svensson\",\n      \"organization\" : \"Statistics Sweden\",\n      \"phone\" : \"+46101111111\",\n      \"mail\" : \"testmail@testmail.com\",\n      \"raw\" : \"raw\"\n    }, {\n      \"name\" : \"Inga Svensson\",\n      \"organization\" : \"Statistics Sweden\",\n      \"phone\" : \"+46101111111\",\n      \"mail\" : \"testmail@testmail.com\",\n      \"raw\" : \"raw\"\n    } ]\n  },\n  \"value\" : [ 5.637376656633329, 5.637376656633329 ],\n  \"status\" : {\n    \"key\" : \"status\"\n  }\n}";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            
+            var example = exampleJson != null
+            ? JsonConvert.DeserializeObject<Dataset>(exampleJson)
+            : default;
+            //TODO: Change the data returned
+            return new ObjectResult(example);
+        }
 
         /// <summary>
         /// Get Table by {id}.
@@ -87,7 +132,29 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 400, type: typeof(Problem), description: "Error response for 400")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetTableById([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang);
+        public virtual IActionResult GetTableById([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang)
+        {
+
+            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(200, default);
+            //TODO: Uncomment the next line to return response 400 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(400, default);
+            //TODO: Uncomment the next line to return response 404 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(404, default);
+            //TODO: Uncomment the next line to return response 429 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(429, default);
+            string exampleJson = null;
+            exampleJson = "{\n  \"id\" : \"id\",\n  \"label\" : \"label\",\n  \"description\" : \"description\",\n  \"sortCode\" : \"sortCode\",\n  \"tags\" : [ \"tags\", \"tags\" ],\n  \"updated\" : \"2000-01-23T04:56:07.000+00:00\",\n  \"firstPeriod\" : \"2017\",\n  \"lastPeriod\" : \"2022\",\n  \"category\" : \"public\",\n  \"variableNames\" : [ \"variableNames\", \"variableNames\" ],\n  \"discontinued\" : true,\n  \"source\" : \"source\",\n  \"subjectCode\" : \"subjectCode\",\n  \"timeUnit\" : \"Annual\",\n  \"paths\" : [ [ {\n    \"id\" : \"id\",\n    \"label\" : \"label\",\n    \"sortCode\" : \"sortCode\"\n  }, {\n    \"id\" : \"id\",\n    \"label\" : \"label\",\n    \"sortCode\" : \"sortCode\"\n  } ], [ {\n    \"id\" : \"id\",\n    \"label\" : \"label\",\n    \"sortCode\" : \"sortCode\"\n  }, {\n    \"id\" : \"id\",\n    \"label\" : \"label\",\n    \"sortCode\" : \"sortCode\"\n  } ] ],\n  \"links\" : [ {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  }, {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  } ],\n  \"language\" : \"language\"\n}";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            
+            var example = exampleJson != null
+            ? JsonConvert.DeserializeObject<TableResponse>(exampleJson)
+            : default;
+            //TODO: Change the data returned
+            return new ObjectResult(example);
+        }
 
         /// <summary>
         /// Get data for table by {id}.
@@ -115,7 +182,31 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 403, type: typeof(Problem), description: "Error response for 403")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetTableData([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "valuecodes")]Dictionary<string, List<string>>? valuecodes, [FromQuery (Name = "codelist")]Dictionary<string, string>? codelist, [FromQuery (Name = "outputFormat")]OutputFormatType? outputFormat, [FromQuery (Name = "outputFormatParams")]List<OutputFormatParamType>? outputFormatParams, [FromQuery (Name = "heading")]List<string>? heading, [FromQuery (Name = "stub")]List<string>? stub);
+        public virtual IActionResult GetTableData([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "valuecodes")]Dictionary<string, List<string>>? valuecodes, [FromQuery (Name = "codelist")]Dictionary<string, string>? codelist, [FromQuery (Name = "outputFormat")]OutputFormatType? outputFormat, [FromQuery (Name = "outputFormatParams")]List<OutputFormatParamType>? outputFormatParams, [FromQuery (Name = "heading")]List<string>? heading, [FromQuery (Name = "stub")]List<string>? stub)
+        {
+
+            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(200, default);
+            //TODO: Uncomment the next line to return response 400 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(400, default);
+            //TODO: Uncomment the next line to return response 403 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(403, default);
+            //TODO: Uncomment the next line to return response 404 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(404, default);
+            //TODO: Uncomment the next line to return response 429 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(429, default);
+            string exampleJson = null;
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            
+            var example = exampleJson != null
+            ? JsonConvert.DeserializeObject<string>(exampleJson)
+            : default;
+            //TODO: Change the data returned
+            return new ObjectResult(example);
+        }
 
         /// <summary>
         /// Get data for table by {id}.
@@ -140,7 +231,31 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 403, type: typeof(Problem), description: "Error response for 403")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetTableDataByPost([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "outputFormat")]OutputFormatType? outputFormat, [FromQuery (Name = "outputFormatParams")]List<OutputFormatParamType>? outputFormatParams, [FromBody]VariablesSelection? variablesSelection);
+        public virtual IActionResult GetTableDataByPost([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "outputFormat")]OutputFormatType? outputFormat, [FromQuery (Name = "outputFormatParams")]List<OutputFormatParamType>? outputFormatParams, [FromBody]VariablesSelection? variablesSelection)
+        {
+
+            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(200, default);
+            //TODO: Uncomment the next line to return response 400 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(400, default);
+            //TODO: Uncomment the next line to return response 403 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(403, default);
+            //TODO: Uncomment the next line to return response 404 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(404, default);
+            //TODO: Uncomment the next line to return response 429 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(429, default);
+            string exampleJson = null;
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            
+            var example = exampleJson != null
+            ? JsonConvert.DeserializeObject<string>(exampleJson)
+            : default;
+            //TODO: Change the data returned
+            return new ObjectResult(example);
+        }
 
         /// <summary>
         /// Get all Tables.
@@ -157,6 +272,19 @@ namespace PxWeb.Api2.Server.Controllers
         [ValidateModelState]
         [SwaggerOperation("ListAllTables")]
         [SwaggerResponse(statusCode: 200, type: typeof(TablesResponse), description: "Success")]
-        public abstract IActionResult ListAllTables([FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "query")]string? query, [FromQuery (Name = "pastDays")]int? pastDays, [FromQuery (Name = "includeDiscontinued")]bool? includeDiscontinued, [FromQuery (Name = "pageNumber")]int? pageNumber, [FromQuery (Name = "pageSize")]int? pageSize);
+        public virtual IActionResult ListAllTables([FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "query")]string? query, [FromQuery (Name = "pastDays")]int? pastDays, [FromQuery (Name = "includeDiscontinued")]bool? includeDiscontinued, [FromQuery (Name = "pageNumber")]int? pageNumber, [FromQuery (Name = "pageSize")]int? pageSize)
+        {
+
+            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(200, default);
+            string exampleJson = null;
+            exampleJson = "{\n  \"language\" : \"language\",\n  \"tables\" : [ {\n    \"id\" : \"id\",\n    \"label\" : \"label\",\n    \"description\" : \"description\",\n    \"sortCode\" : \"sortCode\",\n    \"tags\" : [ \"tags\", \"tags\" ],\n    \"updated\" : \"2000-01-23T04:56:07.000+00:00\",\n    \"firstPeriod\" : \"2017\",\n    \"lastPeriod\" : \"2022\",\n    \"category\" : \"public\",\n    \"variableNames\" : [ \"variableNames\", \"variableNames\" ],\n    \"discontinued\" : true,\n    \"source\" : \"source\",\n    \"subjectCode\" : \"subjectCode\",\n    \"timeUnit\" : \"Annual\",\n    \"paths\" : [ [ {\n      \"id\" : \"id\",\n      \"label\" : \"label\",\n      \"sortCode\" : \"sortCode\"\n    }, {\n      \"id\" : \"id\",\n      \"label\" : \"label\",\n      \"sortCode\" : \"sortCode\"\n    } ], [ {\n      \"id\" : \"id\",\n      \"label\" : \"label\",\n      \"sortCode\" : \"sortCode\"\n    }, {\n      \"id\" : \"id\",\n      \"label\" : \"label\",\n      \"sortCode\" : \"sortCode\"\n    } ] ],\n    \"links\" : [ {\n      \"rel\" : \"rel\",\n      \"hreflang\" : \"hreflang\",\n      \"href\" : \"href\"\n    }, {\n      \"rel\" : \"rel\",\n      \"hreflang\" : \"hreflang\",\n      \"href\" : \"href\"\n    } ]\n  }, {\n    \"id\" : \"id\",\n    \"label\" : \"label\",\n    \"description\" : \"description\",\n    \"sortCode\" : \"sortCode\",\n    \"tags\" : [ \"tags\", \"tags\" ],\n    \"updated\" : \"2000-01-23T04:56:07.000+00:00\",\n    \"firstPeriod\" : \"2017\",\n    \"lastPeriod\" : \"2022\",\n    \"category\" : \"public\",\n    \"variableNames\" : [ \"variableNames\", \"variableNames\" ],\n    \"discontinued\" : true,\n    \"source\" : \"source\",\n    \"subjectCode\" : \"subjectCode\",\n    \"timeUnit\" : \"Annual\",\n    \"paths\" : [ [ {\n      \"id\" : \"id\",\n      \"label\" : \"label\",\n      \"sortCode\" : \"sortCode\"\n    }, {\n      \"id\" : \"id\",\n      \"label\" : \"label\",\n      \"sortCode\" : \"sortCode\"\n    } ], [ {\n      \"id\" : \"id\",\n      \"label\" : \"label\",\n      \"sortCode\" : \"sortCode\"\n    }, {\n      \"id\" : \"id\",\n      \"label\" : \"label\",\n      \"sortCode\" : \"sortCode\"\n    } ] ],\n    \"links\" : [ {\n      \"rel\" : \"rel\",\n      \"hreflang\" : \"hreflang\",\n      \"href\" : \"href\"\n    }, {\n      \"rel\" : \"rel\",\n      \"hreflang\" : \"hreflang\",\n      \"href\" : \"href\"\n    } ]\n  } ],\n  \"page\" : {\n    \"pageNumber\" : 1,\n    \"pageSize\" : 100,\n    \"totalElements\" : 0,\n    \"totalPages\" : 1,\n    \"links\" : [ {\n      \"rel\" : \"rel\",\n      \"hreflang\" : \"hreflang\",\n      \"href\" : \"href\"\n    }, {\n      \"rel\" : \"rel\",\n      \"hreflang\" : \"hreflang\",\n      \"href\" : \"href\"\n    } ]\n  },\n  \"links\" : [ {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  }, {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  } ]\n}";
+            
+            var example = exampleJson != null
+            ? JsonConvert.DeserializeObject<TablesResponse>(exampleJson)
+            : default;
+            //TODO: Change the data returned
+            return new ObjectResult(example);
+        }
     }
 }

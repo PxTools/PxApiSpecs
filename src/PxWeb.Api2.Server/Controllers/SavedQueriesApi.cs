@@ -16,6 +16,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using Swashbuckle.AspNetCore.Annotations;
 using Swashbuckle.AspNetCore.SwaggerGen;
+using Newtonsoft.Json;
 using PxWeb.Api2.Server.Attributes;
 using PxWeb.Api2.Server.Models;
 
@@ -42,7 +43,26 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 201, type: typeof(SavedQueryResponse), description: "Saved query created and returned with the id specified.")]
         [SwaggerResponse(statusCode: 400, type: typeof(Problem), description: "Error response for 400")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult CreateSaveQuery([FromBody]SavedQuery? savedQuery);
+        public virtual IActionResult CreateSaveQuery([FromBody]SavedQuery? savedQuery)
+        {
+
+            //TODO: Uncomment the next line to return response 201 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(201, default);
+            //TODO: Uncomment the next line to return response 400 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(400, default);
+            //TODO: Uncomment the next line to return response 429 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(429, default);
+            string exampleJson = null;
+            exampleJson = "{\n  \"language\" : \"language\",\n  \"id\" : \"id\",\n  \"savedQuery\" : {\n    \"id\" : \"id\",\n    \"selection\" : {\n      \"selection\" : [ {\n        \"variableCode\" : \"variableCode\",\n        \"codelist\" : \"codelist\",\n        \"valueCodes\" : [ \"valueCodes\", \"valueCodes\" ]\n      }, {\n        \"variableCode\" : \"variableCode\",\n        \"codelist\" : \"codelist\",\n        \"valueCodes\" : [ \"valueCodes\", \"valueCodes\" ]\n      } ],\n      \"placement\" : {\n        \"heading\" : [ \"heading\", \"heading\" ],\n        \"stub\" : [ \"stub\", \"stub\" ]\n      }\n    },\n    \"language\" : \"language\",\n    \"tableId\" : \"tableId\",\n    \"outputFormat\" : \"px\",\n    \"outputFormatParams\" : [ \"UseCodes\", \"UseCodes\" ]\n  },\n  \"links\" : [ {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  }, {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  } ]\n}";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            
+            var example = exampleJson != null
+            ? JsonConvert.DeserializeObject<SavedQueryResponse>(exampleJson)
+            : default;
+            //TODO: Change the data returned
+            return new ObjectResult(example);
+        }
 
         /// <summary>
         /// Retrieves the content of a saved query.
@@ -61,7 +81,29 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 400, type: typeof(Problem), description: "Error response for 400")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetSaveQuery([FromRoute (Name = "id")][Required]string id);
+        public virtual IActionResult GetSaveQuery([FromRoute (Name = "id")][Required]string id)
+        {
+
+            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(200, default);
+            //TODO: Uncomment the next line to return response 400 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(400, default);
+            //TODO: Uncomment the next line to return response 404 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(404, default);
+            //TODO: Uncomment the next line to return response 429 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(429, default);
+            string exampleJson = null;
+            exampleJson = "{\n  \"language\" : \"language\",\n  \"id\" : \"id\",\n  \"savedQuery\" : {\n    \"id\" : \"id\",\n    \"selection\" : {\n      \"selection\" : [ {\n        \"variableCode\" : \"variableCode\",\n        \"codelist\" : \"codelist\",\n        \"valueCodes\" : [ \"valueCodes\", \"valueCodes\" ]\n      }, {\n        \"variableCode\" : \"variableCode\",\n        \"codelist\" : \"codelist\",\n        \"valueCodes\" : [ \"valueCodes\", \"valueCodes\" ]\n      } ],\n      \"placement\" : {\n        \"heading\" : [ \"heading\", \"heading\" ],\n        \"stub\" : [ \"stub\", \"stub\" ]\n      }\n    },\n    \"language\" : \"language\",\n    \"tableId\" : \"tableId\",\n    \"outputFormat\" : \"px\",\n    \"outputFormatParams\" : [ \"UseCodes\", \"UseCodes\" ]\n  },\n  \"links\" : [ {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  }, {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  } ]\n}";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            
+            var example = exampleJson != null
+            ? JsonConvert.DeserializeObject<SavedQueryResponse>(exampleJson)
+            : default;
+            //TODO: Change the data returned
+            return new ObjectResult(example);
+        }
 
         /// <summary>
         /// Retrieves the selection that the saved query will result in. Selection expressions will be transformed into actual value codes.
@@ -82,7 +124,32 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 403, type: typeof(Problem), description: "Error response for 403")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult GetSavedQuerySelection([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang);
+        public virtual IActionResult GetSavedQuerySelection([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang)
+        {
+
+            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(200, default);
+            //TODO: Uncomment the next line to return response 400 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(400, default);
+            //TODO: Uncomment the next line to return response 403 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(403, default);
+            //TODO: Uncomment the next line to return response 404 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(404, default);
+            //TODO: Uncomment the next line to return response 429 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(429, default);
+            string exampleJson = null;
+            exampleJson = "{\n  \"selection\" : [ {\n    \"variableCode\" : \"variableCode\",\n    \"codelist\" : \"codelist\",\n    \"valueCodes\" : [ \"valueCodes\", \"valueCodes\" ]\n  }, {\n    \"variableCode\" : \"variableCode\",\n    \"codelist\" : \"codelist\",\n    \"valueCodes\" : [ \"valueCodes\", \"valueCodes\" ]\n  } ],\n  \"placement\" : {\n    \"heading\" : [ \"heading\", \"heading\" ],\n    \"stub\" : [ \"stub\", \"stub\" ]\n  },\n  \"language\" : \"sv\",\n  \"links\" : [ {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  }, {\n    \"rel\" : \"rel\",\n    \"hreflang\" : \"hreflang\",\n    \"href\" : \"href\"\n  } ]\n}";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            
+            var example = exampleJson != null
+            ? JsonConvert.DeserializeObject<SelectionResponse>(exampleJson)
+            : default;
+            //TODO: Change the data returned
+            return new ObjectResult(example);
+        }
 
         /// <summary>
         /// Retrieves the data by running the saved query.
@@ -106,6 +173,30 @@ namespace PxWeb.Api2.Server.Controllers
         [SwaggerResponse(statusCode: 403, type: typeof(Problem), description: "Error response for 403")]
         [SwaggerResponse(statusCode: 404, type: typeof(Problem), description: "Error response for 404")]
         [SwaggerResponse(statusCode: 429, type: typeof(Problem), description: "Error response for 429")]
-        public abstract IActionResult RunSaveQuery([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "outputFormat")]OutputFormatType? outputFormat, [FromQuery (Name = "outputFormatParams")]List<OutputFormatParamType>? outputFormatParams);
+        public virtual IActionResult RunSaveQuery([FromRoute (Name = "id")][Required]string id, [FromQuery (Name = "lang")]string? lang, [FromQuery (Name = "outputFormat")]OutputFormatType? outputFormat, [FromQuery (Name = "outputFormatParams")]List<OutputFormatParamType>? outputFormatParams)
+        {
+
+            //TODO: Uncomment the next line to return response 200 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(200, default);
+            //TODO: Uncomment the next line to return response 400 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(400, default);
+            //TODO: Uncomment the next line to return response 403 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(403, default);
+            //TODO: Uncomment the next line to return response 404 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(404, default);
+            //TODO: Uncomment the next line to return response 429 or use other options such as return this.NotFound(), return this.BadRequest(..), ...
+            // return StatusCode(429, default);
+            string exampleJson = null;
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            exampleJson = "Custom MIME type example not yet supported: application/problem+json";
+            
+            var example = exampleJson != null
+            ? JsonConvert.DeserializeObject<string>(exampleJson)
+            : default;
+            //TODO: Change the data returned
+            return new ObjectResult(example);
+        }
     }
 }

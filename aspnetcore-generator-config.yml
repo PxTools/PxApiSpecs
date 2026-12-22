@@ -1,5 +1,5 @@
 additionalProperties:
-  aspnetCoreVersion: 8.0
+  aspnetCoreVersion: 10.0
   buildTarget: library
   licenseName: Apache-2.0
   nullableReferenceTypes: true
